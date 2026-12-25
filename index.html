@@ -903,7 +903,7 @@ const GL=B.map((b,q)=>{const s=F32(w*h);[2,7,22].forEach((r,i)=>{const a=b.slice
 const col=F32(C*Rw*3),lv=F32(C*Rw),SA=F32(C*Rw*45),KD=new Uint8Array(C*Rw);
 for(let y=0;y<Rw;y++)for(let x=0;x<C;x++){const p=y*C+x;let kd=0;for(let j=0;j<5;j++)for(let i=0;i<3;i++){const sx=(L+x)*3+i,sy=((T+y)*5+j+.5)*.9-.5,n=j*3+i;for(let q=0;q<3;q++){const v=bi(img,W,H,sx,sy,3,q)+.15*bi(GL[q],w,h,(sx+.5)/3-.5,(sy+.5)/3-.5);SA[p*45+n*3+q]=v;col[p*3+q]+=v/15}kd=max(kd,kind[min(H-1,round(sy))*W+sx])}KD[p]=kd;lv[p]=max(.3*col[p*3]+.59*col[p*3+1]+.11*col[p*3+2],1e-4)}
 const around=lv.slice();blur3(around,C,Rw);
-const c=document.createElement('canvas'),g=c.getContext('2d'),im=g.createImageData(C*4,Rw*6),px=im.data;
+const c=document.createElement('canvas');c.width=C*4;c.height=Rw*6;const g=c.getContext('2d'),im=g.createImageData(c.width,c.height),px=im.data;
 for(let y=0;y<Rw;y++)for(let x=0;x<C;x++){const p=y*C+x,kd=KD[p],m=[col[p*3],col[p*3+1],col[p*3+2]],wd=words[kd];let ch=max(...m)<.03?D.ch.indexOf(' '):D.ch.indexOf(wd[(L+x+5*(T+y))%wd.length]),fr=[0,0,0],bk=fr;
 if(max(...m)>.012){fr=expo(m.map(v=>v*cl(1+.75*(1-around[p]/lv[p]),.65,1.5)));bk=fr.map(v=>v*.58);let lo=9,hi=-9;for(let n=0;n<15;n++){const o=p*45+n*3;lu[n]=.3*SA[o]+.59*SA[o+1]+.11*SA[o+2];lo=min(lo,lu[n]);hi=max(hi,lu[n])}
 if(hi-lo>max(.09,.3*hi)){const s=Array.from(lu,v=>(v-lo)/(hi-lo)),av=s.reduce((a,b)=>a+b)/15;if(kd!=4){let best=-1e9;D.es.forEach((e,i)=>{let d=0;for(let n=0;n<15;n++)d+=(s[n]-av)*e[n];if(d>best){best=d;ch=D.ec[i]}})}

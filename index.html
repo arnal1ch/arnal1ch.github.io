@@ -927,7 +927,7 @@ const age=k=>Sp[k]?now-(born[k]??=now):0;
 const wave=(s,amp,sp,al,mode,dy=0)=>{if(!s||al<=0)return;g.globalAlpha=al;g.globalCompositeOperation=mode;const c=s.c;for(let y=0;y<c.height;y+=48){const h=min(48,c.height-y);g.drawImage(c,0,y,c.width,h,s.x+amp*sin(now*sp+(s.y+y)*.007),s.y+y+dy,c.width,h)}};
 function draw(ms){requestAnimationFrame(draw);if(ms-last<32)return;const dt=min(.1,(ms-last)/1000);last=ms;now=ms/1000;
 g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle='#000';g.fillRect(0,0,1080,1920);
-const sa=sm(0,2,age('smoke')),m=age('stem');
+const sa=sm(.4,.9,p[0]),m=age('stem');
 wave(Sp.smoke,24,.8,sa,'source-over');wave(Sp.smoke,-45,.5,.35*sa,'screen',30*sin(now*.4));
 if(Sp.stem){g.save();g.beginPath();const fy=1920*(1-sm(0,2.5,m));g.rect(0,fy,1080,1920-fy);g.clip();wave(Sp.stem,2,.9,1,'source-over');g.restore()}
 wave(Sp.back,7,1.2,sm(0,2,age('back')),'screen');
